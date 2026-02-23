@@ -1,0 +1,22 @@
+const { ethers } = require("hardhat");
+
+async function main() {
+    const deployerAddress = "0x309DB131516d54511534FE5a90A2413845bB2660"; // Replace with your desired deployer address
+    const aggregatorAddress = "0xAB594600376Ec9fD91F8e885dADF0CE036862dE0"; // Replace with actual Chainlink aggregator address
+
+    console.log("Deploying FantomWBTC with the account:", deployerAddress);
+
+    const [deployer] = await ethers.getSigners();
+
+    const FantomWBTC = await ethers.getContractFactory("FantomWBTC");
+    const fantomWBTC = await FantomWBTC.deploy(aggregatorAddress);
+
+    console.log("FantomWBTC deployed to:", fantomWBTC.address);
+}
+
+main()
+    .then(() => process.exit(0))
+    .catch(error => {
+        console.error(error);
+        process.exit(1);
+    });

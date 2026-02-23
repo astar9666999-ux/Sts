@@ -1,0 +1,17 @@
+require("@nomiclabs/hardhat-waffle");
+require("dotenv").config();
+
+module.exports = {
+    solidity: "0.8.20",
+    networks: {
+        fantom: {
+            url: "https://billowing-thrumming-gas.fantom.quiknode.pro/5adc93df7f527fbac8e5b406b1771153ce905a26/",
+            accounts: [`0x${process.env.PRIVATE_KEY}`]
+        },
+        mainnet: {
+            url: `https://mainnet.infura.io/v3/${process.env.INFURA_PROJECT_ID}`,
+            accounts: [`0x${process.env.PRIVATE_KEY}`]
+        }
+    }
+};
+

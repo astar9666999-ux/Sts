@@ -1,0 +1,26 @@
+const { ethers } = require("hardhat");
+
+async function main() {
+    const [deployer] = await ethers.getSigners();
+
+    console.log("Deploying Fantom BTC with the account:", deployer.address);
+
+    // Example values for initial supply and price
+    const initialSupply = ethers.utils.parseUnits("10", 18); // 10 tokens with 18 decimals
+    const logoURI = "https://i.ibb.co/gyNBFJQ/logo.png"; // Replace with actual logo URI
+    const price = ethers.utils.parseEther("1"); // Token price in Ether (adjust as necessary)
+
+    const MyToken = await ethers.getContractFactory("MyToken");
+    const myToken = await MyToken.deploy(initialSupply, logoURI, price);
+
+    console.log("MyToken deployed to:", myToken.address);
+    console.log("Logo URI:", await myToken.logoURI());
+    console.log("Price:", (await myToken.price()).toString());
+}
+
+main()
+    .then(() => process.exit(0))
+    .catch(error => {
+        console.error(error);
+        process.exit(1);
+    });

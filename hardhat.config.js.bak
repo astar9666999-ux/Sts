@@ -1,0 +1,14 @@
+require("@nomiclabs/hardhat-ethers");
+require("dotenv").config();
+
+console.log("Private Key:", process.env.PRIVATE_KEY); // Debugging line
+
+module.exports = {
+  solidity: "0.8.0",
+  networks: {
+    fantom: {
+      url: "https://billowing-thrumming-gas.fantom.quiknode.pro/5adc93df7f527fbac8e5b406b1771153ce905a26/",
+      accounts: [process.env.PRIVATE_KEY]
+    }
+  }
+};

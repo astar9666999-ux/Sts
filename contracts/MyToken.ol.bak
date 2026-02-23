@@ -1,0 +1,28 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
+
+contract MyToken is ERC20 {
+    string private _logoURI;
+    uint256 private _price;
+
+    constructor(
+        uint256 initialSupply,
+        string memory logoURI,
+        uint256 price
+    ) ERC20("Fantom BTC", "WBTC") {
+        _mint(msg.sender, initialSupply);
+        _logoURI = logoURI;
+        _price = price;
+    }
+
+    function logoURI() public view returns (string memory) {
+        return _logoURI;
+    }
+
+    function price() public view returns (uint256) {
+        return _price;
+    }
+}
+

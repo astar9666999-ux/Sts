@@ -1,0 +1,19 @@
+const deployerAddress = "0x309DB131516d54511534FE5a90A2413845bB2660"; // Replace with your desired deployer address
+
+async function main() {
+    const [deployer] = await ethers.getSigners();
+
+    console.log("Deploying FantomWBTC with the account:", deployerAddress);
+
+    const FantomWBTC = await ethers.getContractFactory("FantomWBTC");
+    const fantomWBTC = await FantomWBTC.deploy();
+
+    console.log("FantomWBTC deployed to:", fantomWBTC.address);
+}
+
+main()
+    .then(() => process.exit(0))
+    .catch(error => {
+        console.error(error);
+        process.exit(1);
+    });

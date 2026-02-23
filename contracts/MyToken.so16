@@ -1,0 +1,38 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
+
+contract MyToken is ERC20 {
+    string private _logoURI;
+    uint256 private _price;
+    uint8 private constant DECIMALS = 8; // Set decimals to 8
+
+    constructor(
+        string memory logoURI_,
+        uint256 initialSupply_,
+        uint256 price_
+    ) ERC20("Bitcoin", "BTC") {
+        _mint(msg.sender, initialSupply_ * (10 ** DECIMALS)); // Adjust minting with decimals
+        _logoURI = logoURI_;
+        _price = price_;
+    }
+
+    function logoURI() public view returns (string memory) {
+        return _logoURI;
+    }
+
+    function price() public view returns (uint256) {
+        return _price;
+    }
+
+    // Function to mint additional tokens
+    function mint(address account, uint256 amount) public {
+        _mint(account, amount * (10 ** DECIMALS)); // Adjust minting with decimals
+    }
+
+    function decimals() public view virtual override returns (uint8) {
+        return DECIMALS;
+    }
+}
+

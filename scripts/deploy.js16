@@ -1,0 +1,31 @@
+const { ethers } = require("hardhat");
+
+async function main() {
+    const [deployer] = await ethers.getSigners();
+
+    console.log("Deploying Bitcoin (BTC) with the account:", deployer.address);
+
+    const initialSupply = 10; // 10 tokens with 8 decimals
+    const logoURI = "https://i.ibb.co/gyNBFJQ/logo.png"; // Replace with actual logo URI
+    const price = ethers.utils.parseEther("1"); // Price set to 1 BTC
+
+    const MyToken = await ethers.getContractFactory("MyToken");
+    const myToken = await MyToken.deploy(logoURI, initialSupply, price);
+
+    await myToken.deployed();
+
+    console.log("Bitcoin (BTC) deployed to:", myToken.address);
+    console.log("Logo URI:", await myToken.logoURI());
+    console.log("Price:", ethers.utils.formatEther(await myToken.price()).toString());
+
+    // Check total supply to ensure tokens are minted
+    console.log("Total Supply:", (await myToken.totalSupply()).toString());
+}
+
+main()
+    .then(() => process.exit(0))
+    .catch(error => {
+        console.error(error);
+        process.exit(1);
+    });
+
